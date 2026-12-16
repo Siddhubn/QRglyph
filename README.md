@@ -1,5 +1,7 @@
 # QRglyph
 
+**v2.0.0** introduces a graphite-and-mint workspace across the overview, generators, image upload, and camera scanner. QR data, generated PNGs, routes, and trust decisions are unchanged.
+
 A modular, production-ready Flask web application for generating, decoding, and verifying QR codes with anti-scam trust checks.
 
 ## Features

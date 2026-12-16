@@ -1,0 +1,20 @@
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="/home" aria-label="QRglyph home">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/>
+                    <path d="M8 8h3v3H8z M14 8h2v2h-2z M8 14h2v2H8z M13 13h3v3h-3z"/>
+                </svg>
+            </span>
+            <span>QR<span class="brand-tail">glyph</span></span>
+        </a>
+        <nav class="navbar" aria-label="Main navigation">
+            {% for path, name in [('/home', 'Overview'), ('/', 'Create QR'), ('/multi', 'Batch'), ('/verify', 'Image scan'), ('/verify/camera', 'Camera')] %}
+                <a href="{{ path }}"{% if request.path == path %} aria-current="page"{% endif %}>{{ name }}</a>
+            {% endfor %}
+        </nav>
+        <span class="version-label">V2.0.0</span>
+    </div>
+</header>

@@ -1,58 +1,56 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>QRglyph — Smart QR generation & verification</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-  <link rel="icon" type="image/png" href="{{ url_for('static', filename='qrglyph_logo.png') }}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c141b">
+    <title>QRglyph | Create and inspect QR codes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='qrglyph_logo.png') }}">
 </head>
 <body>
-  <nav class="navbar">
-    <a href="/home" class="{% if request.path == '/home' %}active{% endif %}">Home</a>
-    <a href="/" class="{% if request.path == '/' %}active{% endif %}">Single QR</a>
-    <a href="/multi" class="{% if request.path.startswith('/multi') %}active{% endif %}">Multi</a>
-    <a href="/verify" class="{% if request.path == '/verify' %}active{% endif %}">Image</a>
-    <a href="/verify/camera" class="{% if request.path == '/verify/camera' %}active{% endif %}">Camera</a>
-  </nav>
-
-  <div class="page-wrapper">
-    <div class="container">
-      <section class="landing-hero">
-        <img src="{{ url_for('static', filename='qrglyph_logo.png') }}" alt="QRglyph" class="landing-logo">
-        <div class="hero-text">
-          <h1>QRglyph</h1>
-          <p class="tagline">Generate, verify and share QR codes with confidence — simple, local, and secure.</p>
-          <div class="hero-cta">
-            <a class="btn" href="/">Get Started (Single)</a>
-            <a class="btn secondary" href="/multi">Multi QR</a>
-          </div>
+    {% include 'navigation.html' %}
+    <main id="main-content" class="page-wrapper" tabindex="-1">
+        <div class="container overview">
+            <section class="landing-hero" aria-labelledby="overview-heading">
+                <div class="hero-text">
+                    <p class="eyebrow"><span class="signal-dot" aria-hidden="true"></span> QR WORKSPACE</p>
+                    <h1 id="overview-heading">Make it scannable.<br><em>Know what’s inside.</em></h1>
+                    <p class="tagline">Create a QR code in seconds, or inspect one before opening the link it contains.</p>
+                    <div class="hero-cta">
+                        <a class="btn" href="/">Create a QR code <span aria-hidden="true">↗</span></a>
+                        <a class="btn secondary" href="/verify/camera">Open camera scanner</a>
+                    </div>
+                </div>
+                <div class="signal-display" aria-hidden="true">
+                    <div class="signal-label"><span>QRG / OPTICAL FIELD</span><span>01</span></div>
+                    <svg class="signal-art" viewBox="0 0 200 200" fill="none">
+                        <path d="M29 56V29h27m88 0h27v27m0 88v27h-27m-88 0H29v-27" stroke="#7ef6cc" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M44 44h112v112H44z" stroke="#31554f" stroke-dasharray="3 5"/>
+                        <g stroke="#b3ffe7" stroke-width="4">
+                            <rect x="56" y="56" width="25" height="25" rx="3"/><rect x="119" y="56" width="25" height="25" rx="3"/><rect x="56" y="119" width="25" height="25" rx="3"/>
+                        </g>
+                        <g fill="#64e7bc">
+                            <path d="M64 64h9v9h-9zM127 64h9v9h-9zM64 127h9v9h-9zM92 57h8v8h-8zM101 69h8v17h-8zM57 92h8v15h-8zM75 95h12v8H75zM90 109h8v15h-8zM102 125h9v18h-9zM123 113h12v9h-12zM135 135h9v9h-9zM123 127h8v16h-8zM112 97h17v8h-17zM135 92h8v17h-8zM94 91h8v8h-8z"/>
+                        </g>
+                        <path d="M17 100h166" stroke="#82f6cf" stroke-width="1.5"/>
+                        <circle cx="17" cy="100" r="3" fill="#82f6cf"/><circle cx="183" cy="100" r="3" fill="#82f6cf"/>
+                    </svg>
+                    <div class="signal-label"><span>CREATE / VERIFY</span><span>QRGLYPH</span></div>
+                </div>
+            </section>
+            <section class="feature-section" aria-labelledby="tools-heading">
+                <p class="eyebrow">FIND YOUR TOOL</p>
+                <h2 id="tools-heading">What are you working on?</h2>
+                <div class="features">
+                    <a class="feature" href="/"><span class="tool-code">01 / CREATE</span><h3>Single QR</h3><p>Turn text or a URL into a customizable PNG.</p><span class="card-arrow" aria-hidden="true">↗</span></a>
+                    <a class="feature" href="/multi"><span class="tool-code">02 / CREATE</span><h3>Batch generator</h3><p>Create up to ten labeled codes in one pass.</p><span class="card-arrow" aria-hidden="true">↗</span></a>
+                    <a class="feature" href="/verify"><span class="tool-code">03 / INSPECT</span><h3>Image scan</h3><p>Upload an image to read its contents and see trust checks.</p><span class="card-arrow" aria-hidden="true">↗</span></a>
+                    <a class="feature" href="/verify/camera"><span class="tool-code">04 / INSPECT</span><h3>Camera scan</h3><p>Scan a QR code directly with your device camera.</p><span class="card-arrow" aria-hidden="true">↗</span></a>
+                </div>
+            </section>
+            <p class="footnote">Trust indicators are signals, not guarantees. Check the destination before opening an unfamiliar link.</p>
         </div>
-      </section>
-
-      <section class="features">
-        <div class="feature">
-          <h3>Generate</h3>
-          <p>Create high-contrast QR codes, optionally embed a small logo, and download or share them instantly.</p>
-        </div>
-        <div class="feature">
-          <h3>Verify</h3>
-          <p>Upload or scan QR images — local trust analysis flags suspicious or dangerous links.</p>
-        </div>
-        <div class="feature">
-          <h3>Mobile Ready</h3>
-          <p>Camera-based scanning with a clean, animated UI and consent flow for suspicious URLs.</p>
-        </div>
-      </section>
-
-      <div class="link-row">
-        <a href="/verify">Verify an uploaded QR</a>
-        <span class="sep">|</span>
-        <a href="/verify/camera">Use camera to scan</a>
-      </div>
-    </div>
-  </div>
-
-  <script src="{{ url_for('static', filename='main.js') }}"></script>
+    </main>
 </body>
 </html>

@@ -3,36 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QRglyph - Verify QR</title>
+    <meta name="theme-color" content="#0c141b">
+    <title>Scan a QR image | QRglyph</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='qrglyph_logo.png') }}">
 </head>
 <body>
-        <nav class="navbar">
-        <a href="/home" class="{% if request.path == '/home' %}active{% endif %}">Home</a>
-        <a href="/" class="{% if request.path == '/' %}active{% endif %}">Single QR</a>
-        <a href="/multi" class="{% if request.path.startswith('/multi') %}active{% endif %}">Multi</a>
-        <a href="/verify" class="{% if request.path == '/verify' %}active{% endif %}">Image</a>
-        <a href="/verify/camera" class="{% if request.path == '/verify/camera' %}active{% endif %}">Camera</a>
-    </nav>
+    {% include 'navigation.html' %}
         <div class="page-wrapper">
-            <div class="container">
-        <div class="app-header">
-            <img src="{{ url_for('static', filename='qrglyph_logo.png') }}" alt="QRglyph logo" class="app-logo">
-            <h1>Verify QR</h1>
-        </div>
-        <form method="POST" enctype="multipart/form-data">
-            <label for="qr-image">Upload QR Image:</label>
+            <div class="container workspace image" id="main-content" role="main" tabindex="-1">
+        <header class="app-header">
+            <p class="eyebrow">03 / INSPECT</p>
+            <h1>Scan a QR image</h1>
+            <p class="page-intro">Upload a QR image to see its decoded content and available trust checks.</p>
+        </header>
+        <form class="tool-panel" method="POST" enctype="multipart/form-data">
+            <h2 class="panel-title">Upload an image</h2>
+            <label for="qr-image">QR image file</label>
             <div class="file-input">
                 <label class="file-btn" for="qr-image">Choose file</label>
                 <input type="file" id="qr-image" name="qr-image" accept="image/*" required class="hidden-file">
                 <span class="file-name" id="qr-upload-name">No file chosen</span>
             </div>
-            <button type="submit">Verify</button>
+            <button type="submit">Verify image</button>
         </form>
         {% if result %}
             {% if result.error %}
-                <div class="warning" style="color: #ff0033; font-weight: bold; margin-top:1em;">{{ result.error }}</div>
+                <div class="warning" role="alert">{{ result.error }}</div>
             {% else %}
                 <div class="qr-card" style="margin-top:2em;">
                     <img src="data:image/png;base64,{{ result.qr_image }}" alt="QR Code">
@@ -44,7 +41,7 @@
                                 <button type="button" class="collapse-btn" onclick="toggleDetails('trust-details-local-verify')">
                                     <span id="arrow-trust-details-local-verify">▼</span> Details
                                 </button>
-                                <div id="trust-details-local-verify" class="trust-details-collapsible">
+                                <div id="trust-details-local-verify" class="trust-details-collapsible" style="display:none">
                                     <ul>
                                     {% for reason in result.trust.local.reasons %}
                                         <li>{{ reason }}</li>
@@ -65,7 +62,7 @@
                                     <button type="button" class="collapse-btn" onclick="toggleDetails('trust-details-gsb-verify')">
                                         <span id="arrow-trust-details-gsb-verify">▼</span> GSB details
                                     </button>
-                                    <div id="trust-details-gsb-verify" class="trust-details-collapsible">
+                                    <div id="trust-details-gsb-verify" class="trust-details-collapsible" style="display:none">
                                         <pre class="trust-details-pre">{{ result.trust.gsb | default({}) | tojson(indent=2) }}</pre>
                                     </div>
                                 {% else %}
@@ -78,7 +75,7 @@
                     </div>
                     <div class="qr-decoded">
                         <strong>Decoded Content:</strong>
-                        <pre style="background: #111; color: #0f0; padding: 0.5em; border-radius: 8px;">{{ result.decoded }}</pre>
+                        <pre class="decoded-pre">{{ result.decoded }}</pre>
                     </div>
                 </div>
             {% endif %}

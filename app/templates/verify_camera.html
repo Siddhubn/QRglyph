@@ -3,25 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QRglyph - Camera QR Verification</title>
+    <meta name="theme-color" content="#0c141b">
+    <title>Scan with your camera | QRglyph</title>
         <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
         <link rel="icon" type="image/png" href="{{ url_for('static', filename='qrglyph_logo.png') }}">
 </head>
 <body>
-    <nav class="navbar">
-        <a href="/home" class="{% if request.path == '/home' %}active{% endif %}">Home</a>
-        <a href="/" class="{% if request.path == '/' %}active{% endif %}">Single QR</a>
-        <a href="/multi" class="{% if request.path.startswith('/multi') %}active{% endif %}">Multi</a>
-        <a href="/verify" class="{% if request.path == '/verify' %}active{% endif %}">Image</a>
-        <a href="/verify/camera" class="{% if request.path == '/verify/camera' %}active{% endif %}">Camera</a>
-    </nav>
+    {% include 'navigation.html' %}
     <div class="page-wrapper">
-      <div class="container">
-        <div class="app-header">
-            <img src="{{ url_for('static', filename='qrglyph_logo.png') }}" alt="QRglyph logo" class="app-logo">
-            <h1>Camera QR Verification</h1>
-        </div>
-        <div id="camera-section">
+      <div class="container workspace camera" id="main-content" role="main" tabindex="-1">
+        <header class="app-header">
+            <p class="eyebrow">04 / INSPECT</p>
+            <h1>Scan with your camera</h1>
+            <p class="page-intro">Allow camera access and hold the QR code inside the frame.</p>
+        </header>
+        <div id="camera-section" class="tool-panel">
             <div class="video-wrapper">
                 <video id="video" playsinline autoplay muted></video>
                 <canvas id="canvas" width="640" height="480" style="display:none"></canvas>
@@ -44,14 +40,14 @@
             </div>
             <div class="camera-controls">
                 <div class="status-row">
-                    <div id="status" class="status-bubble">Initializing camera...</div>
+                    <div id="status" class="status-bubble" role="status">Initializing camera...</div>
                     <button id="retry-btn" class="btn ghost" style="display:none;">Retry</button>
                 </div>
             </div>
             <form id="qr-form" method="POST" style="display:none;">
                 <input type="hidden" id="qr-content" name="qr-content">
             </form>
-            <div id="scan-result" class="scan-result"></div>
+            <div id="scan-result" class="scan-result" aria-live="polite"></div>
             <div id="consent-area" style="display:none;max-width:520px;margin:0.6rem auto;text-align:center"></div>
             <div style="display:flex;justify-content:center;margin-top:0.6rem;">
                 <button id="rescan-btn" class="btn ghost" style="display:none;">Rescan</button>
@@ -59,7 +55,7 @@
         </div>
         {% if result %}
             {% if result.error %}
-                <div class="warning" style="color: #ff0033; font-weight: bold; margin-top:1em;">{{ result.error }}</div>
+                <div class="warning" role="alert">{{ result.error }}</div>
             {% else %}
                 <div class="qr-card" style="margin-top:2em;">
                     <div class="trust-score trust-{{ result.trust.score }}">
@@ -73,7 +69,7 @@
                     </div>
                     <div class="qr-decoded">
                         <strong>Decoded Content:</strong>
-                        <pre style="background: #111; color: #0f0; padding: 0.5em; border-radius: 8px;">{{ result.decoded }}</pre>
+                        <pre class="decoded-pre">{{ result.decoded }}</pre>
                     </div>
                 </div>
             {% endif %}

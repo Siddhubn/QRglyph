@@ -3,27 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QRglyph - Multi QR Generator</title>
+    <meta name="theme-color" content="#0c141b">
+    <title>Batch generator | QRglyph</title>
         <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
         <link rel="icon" type="image/png" href="{{ url_for('static', filename='qrglyph_logo.png') }}">
 </head>
 <body>
-    <nav class="navbar">
-        <a href="/home" class="{% if request.path == '/home' %}active{% endif %}">Home</a>
-        <a href="/" class="{% if request.path == '/' %}active{% endif %}">Single QR</a>
-        <a href="/multi" class="{% if request.path.startswith('/multi') %}active{% endif %}">Multi</a>
-        <a href="/verify" class="{% if request.path == '/verify' %}active{% endif %}">Image</a>
-        <a href="/verify/camera" class="{% if request.path == '/verify/camera' %}active{% endif %}">Camera</a>
-    </nav>
+    {% include 'navigation.html' %}
         <div class="page-wrapper">
-            <div class="container">
-        <div class="app-header">
-            <img src="{{ url_for('static', filename='qrglyph_logo.png') }}" alt="QRglyph logo" class="app-logo">
-            <h1>Multi QR Generator</h1>
-        </div>
-        <form method="POST" enctype="multipart/form-data" id="multi-form">
+            <div class="container workspace batch" id="main-content" role="main" tabindex="-1">
+        <header class="app-header">
+            <p class="eyebrow">02 / CREATE</p>
+            <h1>Batch generator</h1>
+            <p class="page-intro">Create up to ten QR codes at once, each with its own label and color.</p>
+        </header>
+        <form class="tool-panel" method="POST" enctype="multipart/form-data" id="multi-form">
+            <h2 class="panel-title">Batch settings</h2>
             <div class="form-row">
-                <label for="num_qrs">Number of QRs to generate (1-10):</label>
+                <label for="num_qrs">Number of QR codes</label>
                 <select id="num_qrs" name="num_qrs" class="inline-select">
                     {% for n in range(1, 11) %}
                         <option value="{{n}}" {% if form_data and form_data|length == n %}selected{% endif %}>{{n}}</option>
@@ -77,7 +74,7 @@
                             <button type="button" class="collapse-btn" onclick="toggleDetails('trust-details-local-{{ loop.index0 }}')">
                                 <span id="arrow-trust-details-local-{{ loop.index0 }}">▼</span> Details
                             </button>
-                            <div id="trust-details-local-{{ loop.index0 }}" class="trust-details-collapsible">
+                            <div id="trust-details-local-{{ loop.index0 }}" class="trust-details-collapsible" style="display:none">
                                 <ul>
                                 {% for reason in qr.trust.local.reasons %}
                                     <li>{{ reason }}</li>
@@ -100,7 +97,7 @@
                                 <button type="button" class="collapse-btn" onclick="toggleDetails('trust-details-gsb-{{ loop.index0 }}')">
                                     <span id="arrow-trust-details-gsb-{{ loop.index0 }}">▼</span> GSB
                                 </button>
-                                <div id="trust-details-gsb-{{ loop.index0 }}" class="trust-details-collapsible">
+                                <div id="trust-details-gsb-{{ loop.index0 }}" class="trust-details-collapsible" style="display:none">
                                     <pre class="trust-details-pre">{{ qr.trust.gsb | default({}) | tojson(indent=2) }}</pre>
                                 </div>
                             {% else %}

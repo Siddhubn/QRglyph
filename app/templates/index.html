@@ -3,29 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QRglyph - QR Code Generator</title>
+    <meta name="theme-color" content="#0c141b">
+    <title>Create a QR code | QRglyph</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='qrglyph_logo.png') }}">
 </head>
 <body>
-        <nav class="navbar">
-        <a href="/home" class="{% if request.path == '/home' %}active{% endif %}">Home</a>
-        <a href="/" class="{% if request.path == '/' %}active{% endif %}">Single QR</a>
-        <a href="/multi" class="{% if request.path.startswith('/multi') %}active{% endif %}">Multi</a>
-        <a href="/verify" class="{% if request.path == '/verify' %}active{% endif %}">Image</a>
-        <a href="/verify/camera" class="{% if request.path == '/verify/camera' %}active{% endif %}">Camera</a>
-    </nav>
+    {% include 'navigation.html' %}
         <div class="page-wrapper">
-            <div class="container">
-        <h1>QRglyph</h1>
-        <form id="qr-form" method="POST" enctype="multipart/form-data">
-            <label for="qr-content">Text or URL:</label>
-            <input type="text" id="qr-content" name="qr-content" required value="{{ form_data['qr-content'] if form_data else '' }}">
-            <label for="qr-color">QR Color:</label>
-            <input type="color" id="qr-color" name="qr-color" value="{{ form_data['qr-color'] if form_data else '#00ff00' }}">
-            <label for="bg-color">Background Color:</label>
-            <input type="color" id="bg-color" name="bg-color" value="{{ form_data['bg-color'] if form_data else '#000000' }}">
-            <label for="logo">Embed Logo (optional):</label>
+            <div class="container workspace generator" id="main-content" role="main" tabindex="-1">
+        <header class="app-header">
+            <p class="eyebrow">01 / CREATE</p>
+            <h1>Create a QR code</h1>
+            <p class="page-intro">Turn text or a URL into a printable PNG. Pick your colors or add a logo.</p>
+        </header>
+        <div class="workbench">
+        <form class="tool-panel" id="qr-form" method="POST" enctype="multipart/form-data">
+            <h2 class="panel-title">QR settings</h2>
+            <label for="qr-content">Text or URL</label>
+            <input type="text" id="qr-content" name="qr-content" placeholder="Enter text or paste a link" required value="{{ form_data['qr-content'] if form_data else '' }}">
+            <div class="field-grid">
+                <div>
+                    <label for="qr-color">QR color</label>
+                    <input type="color" id="qr-color" name="qr-color" value="{{ form_data['qr-color'] if form_data else '#00ff00' }}">
+                </div>
+                <div>
+                    <label for="bg-color">Background color</label>
+                    <input type="color" id="bg-color" name="bg-color" value="{{ form_data['bg-color'] if form_data else '#000000' }}">
+                </div>
+            </div>
+            <label for="logo">Logo <span class="field-hint">(optional)</span></label>
             <div class="file-input">
                 <label class="file-btn" for="logo">Choose file</label>
                 <input type="file" id="logo" name="logo" accept="image/*" class="hidden-file">
@@ -33,7 +40,8 @@
             </div>
             <button type="submit">Generate QR</button>
         </form>
-        <div id="qr-result">
+        <section id="qr-result" class="preview-panel" aria-labelledby="preview-heading">
+            <h2 id="preview-heading" class="panel-title">QR preview</h2>
             {% if qr_image %}
                 <div class="qr-card">
                     <img src="data:image/png;base64,{{ qr_image }}" alt="QR Code" class="qr-image">
@@ -45,7 +53,7 @@
                                 <button type="button" class="collapse-btn" onclick="toggleDetails('trust-details-local')">
                                     <span id="arrow-trust-details-local">▼</span> Details
                                 </button>
-                                <div id="trust-details-local" class="trust-details-collapsible">
+                                <div id="trust-details-local" class="trust-details-collapsible" style="display:none">
                                     <ul>
                                     {% for reason in trust.local.reasons %}
                                         <li>{{ reason }}</li>
@@ -66,7 +74,7 @@
                                     <button type="button" class="collapse-btn" onclick="toggleDetails('trust-details-gsb')">
                                         <span id="arrow-trust-details-gsb">▼</span> GSB details
                                     </button>
-                                    <div id="trust-details-gsb" class="trust-details-collapsible">
+                                    <div id="trust-details-gsb" class="trust-details-collapsible" style="display:none">
                                         <pre class="trust-details-pre">{{ trust.gsb | default({}) | tojson(indent=2) }}</pre>
                                     </div>
                                 {% else %}
@@ -91,7 +99,14 @@
                         <pre class="decoded-pre">{{ decoded }}</pre>
                     </div>
                 </div>
+            {% else %}
+                <div class="preview-empty">
+                    <span class="empty-glyph" aria-hidden="true">⌗</span>
+                    <p><strong>Your QR code will appear here</strong></p>
+                    <p>Add text or a URL, then select Generate QR.</p>
+                </div>
             {% endif %}
+        </section>
         </div>
     </div>
     <script src="{{ url_for('static', filename='main.js') }}"></script>

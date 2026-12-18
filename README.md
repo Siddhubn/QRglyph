@@ -1,6 +1,6 @@
 # QRglyph
 
-**Live site:** https://siddhubn.github.io/QRglyph/
+**More Clarity at :** https://siddhubn.github.io/QRglyph/
 
 **v2.0.0** introduces a graphite-and-mint workspace across the overview, generators, image upload, and camera scanner. QR data, generated PNGs, routes, and trust decisions are unchanged.
 

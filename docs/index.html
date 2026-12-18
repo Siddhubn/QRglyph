@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QRglyph — Generate and check QR codes</title>
+  <meta name="description" content="QRglyph is a Flask app that generates QR codes, reads them from an image or the camera, and scores links with local checks and optional Google Safe Browsing.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="canonical" href="https://siddhubn.github.io/QRglyph/">
+  <meta property="og:title" content="QRglyph">
+  <meta property="og:description" content="QRglyph is a Flask app that generates QR codes, reads them from an image or the camera, and scores links with local checks and optional Google Safe Browsing.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://siddhubn.github.io/QRglyph/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#content">QRglyph</a>
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#what">What it is</a></li>
+          <li><a href="#used">Where it's used</a></li>
+          <li><a href="#run">Run locally</a></li>
+          <li><a href="#stack">Tech stack</a></li>
+          <li><a href="#future">Future scope</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="content">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Python · Flask</p>
+          <h1 id="content" tabindex="-1">QRglyph</h1>
+          <p class="tagline">Make a QR code, or read one and check the link before you open it.</p>
+          <ul class="badges" aria-label="Technologies">
+            <li>Python</li>
+            <li>Flask</li>
+            <li>qrcode</li>
+            <li>Pillow</li>
+            <li>pyzbar</li>
+            <li>jsQR</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-github" href="https://github.com/Siddhubn/QRglyph">View on GitHub</a>
+            <!-- Live Preview: add <a class="btn btn-live" href="REAL_URL">Live Preview</a> only when a real deployed URL exists. See TEMPLATE.md. -->
+          </div>
+        </div>
+        <aside class="hero-aside">
+          <svg class="mark" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <path d="M18 46V18h28M114 18h28v28M142 114v28h-28M46 142H18v-28" stroke="#e10600" stroke-width="3"/>
+            <rect x="36" y="36" width="34" height="34" stroke="#ffffff" stroke-width="3"/>
+            <rect x="45" y="45" width="16" height="16" fill="#ffffff"/>
+            <rect x="90" y="36" width="34" height="34" stroke="#ffffff" stroke-width="3"/>
+            <rect x="99" y="45" width="16" height="16" fill="#ffffff"/>
+            <rect x="36" y="90" width="34" height="34" stroke="#ffffff" stroke-width="3"/>
+            <rect x="45" y="99" width="16" height="16" fill="#ffffff"/>
+            <g fill="#e10600">
+              <rect x="90" y="90" width="10" height="10"/>
+              <rect x="104" y="90" width="10" height="10"/>
+              <rect x="122" y="90" width="10" height="10"/>
+              <rect x="90" y="104" width="10" height="10"/>
+              <rect x="122" y="104" width="10" height="10"/>
+              <rect x="104" y="118" width="10" height="10"/>
+              <rect x="122" y="118" width="10" height="10"/>
+              <rect x="90" y="132" width="10" height="10"/>
+              <rect x="136" y="104" width="8" height="8"/>
+            </g>
+          </svg>
+          <dl class="aside-facts">
+            <div>
+              <dt>Scores</dt>
+              <dd>safe, suspicious, or dangerous</dd>
+            </div>
+            <div>
+              <dt>Batch</dt>
+              <dd>up to 10 labeled codes</dd>
+            </div>
+            <div>
+              <dt>Camera</dt>
+              <dd>jsQR, then a trust check</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="what" aria-labelledby="what-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">01</p>
+          <h2 id="what-heading">What it is</h2>
+        </div>
+        <div class="prose">
+          <p>QRglyph is a Flask site you run on your own machine. You type text or a URL and it builds a PNG. You can also hand it an image, or scan with the camera, and it reads the code back.</p>
+          <p>Each result gets a local score: safe, suspicious, or dangerous, with a short list of reasons. If <code>GSB_API_KEY</code> is set, a URL that is not already marked dangerous is also sent to Google Safe Browsing. A match from Google raises the score to dangerous.</p>
+          <p>Download and share stay off until the score is safe. A suspicious result shows the link and asks you to proceed before those buttons turn on. A dangerous result does not offer the link. On the camera page, the browser only redirects by itself when the local score is safe and Safe Browsing was checked and came back clean.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <h3>One code</h3>
+            <p>At <code>/</code>, pick the module color and the background. The form starts green on black. You can add a logo, which is placed in the center on a white square. Generation uses high error correction.</p>
+          </article>
+          <article class="card">
+            <h3>Up to ten</h3>
+            <p>At <code>/multi</code>, each code has a label, text, and color. The background stays black, and this form has no logo field. The count is capped at 10.</p>
+          </article>
+          <article class="card">
+            <h3>Upload an image</h3>
+            <p>At <code>/verify</code>, an uploaded image is decoded with pyzbar. That needs the system library <code>libzbar0</code>. Without it, the rest of the app still runs and this decode returns nothing.</p>
+          </article>
+          <article class="card">
+            <h3>Camera scan</h3>
+            <p>At <code>/verify/camera</code>, the page scans in the browser with jsQR and posts the text to <code>/api/verify_qr</code>. The API leaves the URL out of the JSON when the score is dangerous.</p>
+          </article>
+          <article class="card">
+            <h3>Local checks</h3>
+            <p>The scorer flags shorteners, non-HTTPS links, credentials in the URL, executable-style extensions, a URL nested in another URL, raw IP hosts, long subdomain chains, phishing-like words, Unicode lookalikes, very long URLs, and hostnames that look random.</p>
+          </article>
+          <article class="card">
+            <h3>Read, share, save</h3>
+            <p>The generator can speak the text with the browser speech API. Share and PNG download are available once the score is safe. The overview page is <code>/home</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="used" aria-labelledby="used-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">02</p>
+          <h2 id="used-heading">Where it's used</h2>
+        </div>
+        <div class="prose">
+          <p>You run this yourself. It is not a hosted scanning service. It fits when you want to make a code, or when you want the text and the checker's reasons before you follow a link.</p>
+        </div>
+        <div class="split-grid">
+          <article class="card">
+            <h3>A single PNG</h3>
+            <p>Turn a link or a short note into a colored code, with or without a logo, and download the file.</p>
+          </article>
+          <article class="card">
+            <h3>A small printed set</h3>
+            <p>Build up to ten labeled codes in one form, for handouts or a row of shelf tags.</p>
+          </article>
+          <article class="card">
+            <h3>A screenshot or photo</h3>
+            <p>Upload a picture of a code when you do not want to point a camera at the screen.</p>
+          </article>
+          <article class="card">
+            <h3>A printed code in the room</h3>
+            <p>Scan with the camera and read the local reasons. Open the link only if you decide to.</p>
+          </article>
+        </div>
+        <p class="prose">The score is a set of pattern checks, plus Safe Browsing when a key is configured. It is not a guarantee that a destination is safe. The app's own overview says the same thing.</p>
+      </div>
+    </section>
+
+    <section class="section" id="run" aria-labelledby="run-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">03</p>
+          <h2 id="run-heading">Run it locally</h2>
+        </div>
+        <div class="prose">
+          <h3>Prerequisites</h3>
+          <ul class="plain-list">
+            <li>Python 3.10 or newer. The Dockerfile pins Python 3.12.0.</li>
+            <li>On Debian or Ubuntu, <code>libzbar0</code> if you want server-side decoding of uploaded images. The app still starts without it. Camera scanning uses jsQR in the browser and does not need zbar.</li>
+            <li>A current browser. Some browsers only allow the camera on HTTPS or on localhost.</li>
+          </ul>
+        </div>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Clone and install</p>
+            <div class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cmd-install" aria-label="Copy install commands">
+              <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+            </button>
+            <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-install">git clone https://github.com/Siddhubn/QRglyph.git
+cd QRglyph
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt</code></pre>
+        </div>
+        <p>On Windows, activate with <code>venv\Scripts\activate</code> instead of <code>source venv/bin/activate</code>.</p>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Server-side decoding on Debian or Ubuntu</p>
+            <div class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cmd-zbar" aria-label="Copy zbar install command">
+              <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+            </button>
+            <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-zbar">sudo apt update &amp;&amp; sudo apt install -y libzbar0</code></pre>
+        </div>
+
+        <h3>Environment variables</h3>
+        <p>There is no <code>.env.example</code> in the repo. <code>python-dotenv</code> loads a <code>.env</code> file from the project folder if you create one. Names only, no values:</p>
+        <dl class="env-list">
+          <div>
+            <dt>SECRET_KEY</dt>
+            <dd>Flask secret. If it is unset, the app uses the fallback <code>dev</code>.</dd>
+          </div>
+          <div>
+            <dt>GSB_API_KEY</dt>
+            <dd>Optional. Google Safe Browsing v4 key. If it is unset, those checks are skipped.</dd>
+          </div>
+          <div>
+            <dt>PORT</dt>
+            <dd>Optional. <code>python app.py</code> listens on this port, or on 5000 if it is unset. Render sets it.</dd>
+          </div>
+          <div>
+            <dt>FLASK_ENV</dt>
+            <dd>Optional. Set to <code>production</code> to turn debug off when you start with <code>python app.py</code>. <code>render.yaml</code> sets this.</dd>
+          </div>
+        </dl>
+        <p>The app also copies <code>VT_API_KEY</code>, <code>PHISHTANK_API_KEY</code>, <code>WHOIS_API_KEY</code>, and <code>IPQS_API_KEY</code> onto the Flask config. The current routes never read them.</p>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Start</p>
+            <div class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cmd-run" aria-label="Copy start command">
+              <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+            </button>
+            <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-run">python app.py</code></pre>
+        </div>
+        <p>The README also lists <code>flask run</code>, which loads <code>app.py</code> from this folder.</p>
+        <p>Then open:</p>
+        <ul class="route-list">
+          <li><code>http://127.0.0.1:5000/home</code> overview</li>
+          <li><code>http://127.0.0.1:5000/</code> single QR</li>
+          <li><code>http://127.0.0.1:5000/multi</code> batch</li>
+          <li><code>http://127.0.0.1:5000/verify</code> image upload</li>
+          <li><code>http://127.0.0.1:5000/verify/camera</code> camera</li>
+        </ul>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Docker</p>
+            <div class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cmd-docker" aria-label="Copy Docker command">
+              <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+            </button>
+            <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-docker">docker compose up --build</code></pre>
+        </div>
+        <p><code>compose.yaml</code> publishes port 5000. The Dockerfile runs <code>python app.py</code> and does not install <code>libzbar0</code>, so upload decoding stays off in that container.</p>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">04</p>
+          <h2 id="stack-heading">Tech stack</h2>
+        </div>
+        <ul class="stack">
+          <li>
+            <strong>Python</strong>
+            <p>3.10 or newer, per the README. The image in the Dockerfile is Python 3.12.0.</p>
+          </li>
+          <li>
+            <strong>Flask</strong>
+            <p>App factory in <code>app/__init__.py</code>, routes in <code>app/routes.py</code>, Jinja templates in <code>app/templates/</code>.</p>
+          </li>
+          <li>
+            <strong>qrcode and Pillow</strong>
+            <p><code>generate_qr</code> builds the PNG and pastes an optional logo.</p>
+          </li>
+          <li>
+            <strong>pyzbar and libzbar0</strong>
+            <p>Server-side decode. The import is lazy, so a missing library does not stop the process.</p>
+          </li>
+          <li>
+            <strong>jsQR 1.4.0</strong>
+            <p>Loaded from jsDelivr on the camera page only. Scanning happens in the browser.</p>
+          </li>
+          <li>
+            <strong>requests</strong>
+            <p>POST to the Google Safe Browsing API. <code>expand_url</code> also uses it, and no route calls that helper.</p>
+          </li>
+          <li>
+            <strong>python-dotenv</strong>
+            <p>Loads a local <code>.env</code> when the app is created.</p>
+          </li>
+          <li>
+            <strong>gunicorn</strong>
+            <p><code>render.yaml</code> starts <code>gunicorn -w 4 -b 0.0.0.0:$PORT wsgi:app</code>. <code>wsgi.py</code> exposes the app object.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="future" aria-labelledby="future-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">05</p>
+          <h2 id="future-heading">Future scope</h2>
+        </div>
+        <div class="prose">
+          <p>These are the next steps already implied by the code and the docs, not a new product plan.</p>
+        </div>
+        <ol class="steps">
+          <li>Add the <code>.env.example</code> file the README tells you to copy. It is not in the repo.</li>
+          <li>Point the README clone URL at <code>Siddhubn/QRglyph</code>. The first setup block still says <code>Siddhubn/QR-Gen</code>.</li>
+          <li>Call <code>expand_url</code> when a shortener is detected. The helper follows redirects with a HEAD request, and nothing in <code>app/routes.py</code> uses it.</li>
+          <li>Use <code>VT_API_KEY</code>, <code>PHISHTANK_API_KEY</code>, <code>WHOIS_API_KEY</code>, and <code>IPQS_API_KEY</code>, or stop loading them. They sit on the Flask config and have no caller.</li>
+          <li>Give <code>/multi</code> the same logo and background options as the single generator. Today the batch path hardcodes a black background and skips logos.</li>
+          <li>Install <code>libzbar0</code> in the Docker image so an uploaded image can be decoded there.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by <a href="https://github.com/Siddhubn">Siddharth B N</a></p>
+    </div>
+  </footer>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75"></rect>
+      <path d="M16 8V5H4v12h3" fill="none" stroke="currentColor" stroke-width="1.75"></path>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5 10 17.5 19 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+    </symbol>
+  </svg>
+  <script src="script.js"></script>
+</body>
+</html>
